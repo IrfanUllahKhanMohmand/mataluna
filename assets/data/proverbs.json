@@ -1,0 +1,38 @@
+[
+  {
+    "id": "two-melons",
+    "pashto": "په یوه لاس کې دوه هندواڼې نه کېږي",
+    "literal": "You cannot hold two watermelons in one hand.",
+    "context": "You cannot give your full weight to two big commitments at the same time. Said when someone takes on more than they can finish well."
+  },
+  {
+    "id": "own-hut",
+    "pashto": "په خپله پښه ځان ته کور جوړوه",
+    "literal": "Build your own house with your own feet.",
+    "context": "Stand on your own work rather than waiting for a patron. Used to push a young person toward a trade, land, or a shop of their own."
+  },
+  {
+    "id": "wheat-eater",
+    "pashto": "چا چې اوړی وکړ، هغه به یې وخوري",
+    "literal": "Whoever sows the wheat will eat it.",
+    "context": "The harvest belongs to the one who did the labour. Brought up in disputes over shared fields, wages, or credit for a job."
+  },
+  {
+    "id": "guest-salt",
+    "pashto": "د مېلمه مالګه نه شمېرل کېږي",
+    "literal": "A guest's salt is not counted.",
+    "context": "Hospitality is not a ledger. Once someone has eaten in your home, pettiness about the cost sits badly with the family and the village."
+  },
+  {
+    "id": "mountain-shadow",
+    "pashto": "د غره سیوری په غره وي",
+    "literal": "The mountain's shade stays on the mountain.",
+    "context": "Help and honour stay close to where they were made. A reminder that a distant relative's reputation will not carry you in your own street."
+  },
+  {
+    "id": "slow-water",
+    "pashto": "ورو اوبه ژورې کېږي",
+    "literal": "Slow water runs deep.",
+    "context": "A quiet person may hold the sharper judgement. Used when someone mistakes silence for emptiness."
+  }
+]
