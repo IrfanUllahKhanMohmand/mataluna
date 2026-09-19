@@ -34,5 +34,17 @@
     "pashto": "ورو اوبه ژورې کېږي",
     "literal": "Slow water runs deep.",
     "context": "A quiet person may hold the sharper judgement. Used when someone mistakes silence for emptiness."
+  },
+  {
+    "id": "empty-hand",
+    "pashto": "تش لاس جنت ته نه ځي",
+    "literal": "An empty hand does not go to paradise.",
+    "context": "Goodwill alone is not enough — bring something of your own labour. Said when someone expects honour without work or gift."
+  },
+  {
+    "id": "shared-bread",
+    "pashto": "ډوډۍ ویشل اسانه دي، خو زړه ویشل سخت دي",
+    "literal": "Sharing bread is easy; sharing the heart is hard.",
+    "context": "Food and shelter can be offered quickly. Trust and loyalty take longer. Used when people confuse hospitality with true alliance."
   }
 ]
