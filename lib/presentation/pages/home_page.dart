@@ -19,17 +19,45 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> {
   late final Future<List<Proverb>> _load = widget.repository.loadAll();
   String _query = '';
+  var _favoritesOnly = false;
+  final Set<String> _favorites = {};
 
   List<Proverb> _filter(List<Proverb> all) {
     final q = _query.trim().toLowerCase();
-    if (q.isEmpty) {
-      return all;
-    }
     return all.where((proverb) {
+      if (_favoritesOnly && !_favorites.contains(proverb.id)) {
+        return false;
+      }
+      if (q.isEmpty) {
+        return true;
+      }
       return proverb.pashto.toLowerCase().contains(q) ||
           proverb.literal.toLowerCase().contains(q) ||
           proverb.context.toLowerCase().contains(q);
     }).toList();
+  }
+
+  Future<void> _openDetail(Proverb proverb) async {
+    await Navigator.of(context).push<void>(
+      MaterialPageRoute(
+        builder: (context) => ProverbDetailPage(
+          proverb: proverb,
+          favorited: _favorites.contains(proverb.id),
+          onFavoriteChanged: (value) {
+            setState(() {
+              if (value) {
+                _favorites.add(proverb.id);
+              } else {
+                _favorites.remove(proverb.id);
+              }
+            });
+          },
+        ),
+      ),
+    );
+    if (mounted) {
+      setState(() {});
+    }
   }
 
   @override
@@ -64,6 +92,17 @@ class _HomePageState extends State<HomePage> {
                 ),
                 onChanged: (value) => setState(() => _query = value),
               ),
+              const SizedBox(height: 12),
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: FilterChip(
+                  label: const Text('Favourites'),
+                  selected: _favoritesOnly,
+                  onSelected: (_) {
+                    setState(() => _favoritesOnly = !_favoritesOnly);
+                  },
+                ),
+              ),
               const SizedBox(height: 16),
               if (proverbs.isEmpty)
                 const Text('No proverbs match that search.')
@@ -73,14 +112,13 @@ class _HomePageState extends State<HomePage> {
                     contentPadding: EdgeInsets.zero,
                     title: Text(proverb.pashto),
                     subtitle: Text(proverb.literal),
-                    onTap: () {
-                      Navigator.of(context).push(
-                        MaterialPageRoute<void>(
-                          builder: (context) =>
-                              ProverbDetailPage(proverb: proverb),
-                        ),
-                      );
-                    },
+                    trailing: Icon(
+                      _favorites.contains(proverb.id)
+                          ? Icons.favorite
+                          : Icons.favorite_border,
+                      size: 20,
+                    ),
+                    onTap: () => _openDetail(proverb),
                   ),
             ],
           );

@@ -81,4 +81,26 @@ void main() {
     expect(find.text('د مېلمه مالګه نه شمېرل کېږي'), findsOneWidget);
     expect(find.text('په یوه لاس کې دوه هندواڼې نه کېږي'), findsNothing);
   });
+
+  testWidgets('favourites a proverb', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        builder: (context, child) => Directionality(
+          textDirection: TextDirection.rtl,
+          child: child!,
+        ),
+        home: HomePage(repository: _SeedRepository()),
+      ),
+    );
+    await tester.pump();
+
+    await tester.tap(find.text('د مېلمه مالګه نه شمېرل کېږي'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+
+    expect(find.byType(ProverbDetailPage), findsOneWidget);
+    await tester.tap(find.byTooltip('Save favourite'));
+    await tester.pump();
+    expect(find.byTooltip('Remove favourite'), findsOneWidget);
+  });
 }
